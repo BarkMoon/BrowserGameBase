@@ -44,13 +44,24 @@ BrowserGameBase/
 お手本として同梱するサンプル素材やサンプルコードは、次のルールを守って配置します。
 ユーザーが実際の開発を始めたときに、サンプルが邪魔にならないようにするためです。
 
-1. **専用フォルダにまとめる。** サンプルは `samples/<サンプル名>/` にまとめ、
-   ユーザーの領域（`game/`・`web/public/assets/`）には置かない。
-   （実素材・実コードにサンプルが混入したり、同名ファイルで衝突するのを防ぐ）
-2. **サンプルだと分かるようにする。** フォルダ名や `README.md` で
-   「これはサンプルである」ことを明示する。
+1. **各フォルダ直下の `samples/` に置く。** サンプルは、それが属する種別の
+   フォルダ直下に `samples/` サブフォルダを作ってまとめる。ユーザーは種別ごとに
+   `samples/` を消すだけで一括削除できる。
+   - 画像: `web/public/assets/images/samples/`
+   - 音声: `web/public/assets/audio/samples/`
+   - ASCII: `web/public/assets/ascii/samples/`
+   - コード: `game/src/samples/`
+2. **サンプルと分かる名前にする。** ファイル名は衝突しにくいよう `sample_` を
+   接頭辞に付ける（例: `player.png` ではなく `sample_player.png`）。ユーザーが
+   使いそうな名前をサンプルが占有しないようにするため。
 3. **フォルダごと削除できるようにする。** サンプルはビルドや実行の必須要素にせず、
-   `samples/` を丸ごと削除してもアプリが動く状態を保つ。
+   各 `samples/` を削除してもアプリが動く状態を保つ。
+   コードのサンプル（`game/src/samples/`）は `mod` 宣言で参照せず、
+   ビルド対象に含めない（`game/src/lib.rs` から独立させる）。
 
-例: `samples/player-demo/` はサンプルのゲームコード（`game.rs`）とサンプル画像
-（`assets/images/player.png`）を自己完結で持ち、試すときだけユーザー領域へコピーする。
+サンプル画像を `images/samples/sample_player.png` に置いた場合、論理キーは
+フォルダを含めた `"samples/sample_player"` になる（[logical-keys.md](./logical-keys.md) 参照）。
+
+例: `game/src/samples/player_demo.rs`（サンプルのゲームコード）と
+`web/public/assets/images/samples/sample_player.png`（サンプル画像）。
+試すときは前者の内容を `game/src/lib.rs` に写して使う。
