@@ -51,5 +51,7 @@ BrowserGameBase の開発タスク管理。
 - [x] wasm ビルド → web 読み込みの導線接続（`runtime.js` の `host` ブリッジ）
 - [x] `.gitignore` 整備（`target/` `pkg/` `node_modules/` など）
 - [x] ビルド・起動の動作検証（`wasm-pack build` / `vite build` / dev サーバ配信）
+- [x] ブラウザ実機での動作確認（画像描画・文字・矢印キー操作を端末/Tailscale経由で目視）
+- [x] 開発サーバの起動・外部アクセス手順のドキュメント化（docs/dev-server.md）
 
 > 凡例: `[x]` 完了 / `[~]` 部分実装 / `[ ]` 未着手

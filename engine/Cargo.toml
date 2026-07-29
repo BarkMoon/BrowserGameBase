@@ -1,6 +1,6 @@
 [package]
 name = "engine"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2021"
 description = "BrowserGameBase の基盤クレート（入力・描画・音声・ASCII の API）"
 
