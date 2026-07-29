@@ -1,0 +1,12 @@
+[package]
+name = "game"
+version = "0.0.1"
+edition = "2021"
+description = "ユーザーが記述するゲームロジック（engine を利用する）"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+engine = { path = "../engine" }
+wasm-bindgen = "0.2"

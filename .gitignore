@@ -1,0 +1,12 @@
+# Rust
+/target
+**/target
+
+# wasm-pack 出力
+/pkg
+**/pkg
+
+# Node / Vite
+**/node_modules
+web/dist
+web/.vite

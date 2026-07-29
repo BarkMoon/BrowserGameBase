@@ -1,0 +1,11 @@
+[package]
+name = "engine"
+version = "0.0.1"
+edition = "2021"
+description = "BrowserGameBase の基盤クレート（入力・描画・音声・ASCII の API）"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
